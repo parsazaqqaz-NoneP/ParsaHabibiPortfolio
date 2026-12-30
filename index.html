@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محمد پارسا حبیبی | ادیتور ویدیو</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        fa: ['Vazirmatn', 'sans-serif'],
+                        en: ['Inter', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --bg-main: #0c0c0e;
+            --text-main: #f4f4f5;
+            --text-muted: #a1a1aa;
+            --glass-bg: rgba(20, 20, 24, 0.85);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-hover-border: rgba(255, 255, 255, 0.22);
+            --card-shadow: 0 8px 24px -16px rgba(0, 0, 0, 0.6);
+            --accent: #e4e4e7;
+        }
+
+        html.light {
+            --bg-main: #f0f7ff;
+            --text-main: #0f172a;
+            --text-muted: #334155;
+            --glass-bg: rgba(255, 255, 255, 0.88);
+            --glass-border: rgba(2, 132, 199, 0.14);
+            --glass-hover-border: rgba(2, 132, 199, 0.4);
+            --card-shadow: 0 12px 30px -15px rgba(2, 132, 199, 0.12);
+            --accent: #0284c7;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: 'Vazirmatn', sans-serif;
+            overflow-x: hidden;
+            transition: background-color 0.35s ease, color 0.35s ease;
+        }
+
+        body.lang-en {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .ambient-orb {
+            display: none;
+        }
+
+        .contact-item {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            transition: border-color 0.25s ease, background-color 0.25s ease;
+        }
+
+        .contact-item:hover {
+            border-color: rgba(56, 189, 248, 0.35);
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        html.light .contact-item {
+            background: rgba(255, 255, 255, 0.92);
+            border: 1px solid rgba(2, 132, 199, 0.18);
+            box-shadow: 0 8px 24px -16px rgba(2, 132, 199, 0.18);
+        }
+
+        html.light .contact-item:hover {
+            border-color: rgba(2, 132, 199, 0.45);
+            background: #f0f9ff;
+        }
+
+        /* Hero availability badge */
+        .hero-badge {
+            border: 1px solid rgba(113, 113, 122, 0.3);
+            background: rgba(113, 113, 122, 0.1);
+            color: #d4d4d8;
+        }
+
+        html.light .hero-badge {
+            background: rgba(14, 165, 233, 0.12);
+            border: 1px solid rgba(2, 132, 199, 0.3);
+            color: #0369a1;
+        }
+
+        /* Crisp readable form inputs in Light Mode */
+        html.light input,
+        html.light textarea {
+            background: rgba(240, 249, 255, 0.9) !important;
+            border-color: rgba(2, 132, 199, 0.28) !important;
+            color: #0f172a !important;
+        }
+
+        html.light input::placeholder,
+        html.light textarea::placeholder {
+            color: #64748b !important;
+        }
+
+        html.light input:focus,
+        html.light textarea:focus {
+            background: #ffffff !important;
+            border-color: #0284c7 !important;
+            box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.18);
+        }
+
+        /* Keep mute button dark & legible over videos in both themes */
+        .mute-btn {
+            background: rgba(15, 23, 42, 0.65) !important;
+            border: 1px solid rgba(255, 255, 255, 0.22) !important;
+            color: #ffffff !important;
+        }
+
+        /* Richer blue accents in Light Mode */
+        html.light .text-sky-400 {
+            color: #0284c7 !important;
+        }
+
+        html.light .bg-sky-500\/15 {
+            background-color: rgba(14, 165, 233, 0.12) !important;
+        }
+
+        html.light .border-sky-400\/30 {
+            border-color: rgba(2, 132, 199, 0.28) !important;
+        }
+
+        /* Toast readability in Light Mode */
+        html.light #toast {
+            background: rgba(255, 255, 255, 0.95);
+            color: #0369a1;
+            border-color: rgba(2, 132, 199, 0.35);
+            box-shadow: 0 10px 25px -10px rgba(2, 132, 199, 0.25);
+        }
+
+        /* Mobile active nav link in Light Mode */
+        #mobile-nav .mobile-nav-link.active {
+            background: rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+            font-weight: 700;
+        }
+
+        html.light #mobile-nav .mobile-nav-link.active {
+            background: rgba(2, 132, 199, 0.14);
+            color: #0369a1;
+            font-weight: 700;
+        }
+        html.light .look-btn {
+            color: #1e293b;
+        }
+
+        html.light .look-btn.active {
+            color: #ffffff;
+            background: #0284c7;
+            border-color: #0284c7;
+        }
+
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--card-shadow);
+            transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease, background-color 0.35s ease;
+        }
+
+        .glass-card:hover {
+            border-color: rgba(56, 189, 248, 0.45);
+            box-shadow:
+                0 14px 32px -14px rgba(14, 165, 233, 0.24),
+                0 0 22px -6px rgba(56, 189, 248, 0.18);
+            transform: translateY(-2px);
+        }
+
+        /* Focus blur effect on sibling nav links */
+        #desktop-nav:hover .nav-link:not(:hover) {
+            filter: blur(1.5px);
+            opacity: 0.45;
+        }
+
+        #desktop-nav .nav-link {
+            transition: filter 0.28s ease, opacity 0.28s ease, color 0.25s ease;
+        }
+
+        .nav-pill-bg {
+            position: absolute;
+            top: 4px;
+            bottom: 4px;
+            border-radius: 9999px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            z-index: 0;
+        }
+
+        html.light .nav-pill-bg {
+            background: rgba(24, 24, 27, 0.06);
+            border: 1px solid rgba(24, 24, 27, 0.12);
+        }
+
+        /* Software dock bouncy hover */
+        .software-dock {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .software-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 0;
+            padding: 0.62rem;
+            border-radius: 0.9rem;
+            cursor: pointer;
+            transition: transform 0.38s cubic-bezier(0.34, 1.56, 0.64, 1),
+                        padding 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                        opacity 0.28s ease,
+                        border-color 0.28s ease,
+                        box-shadow 0.28s ease;
+        }
+
+        .software-item .sw-label {
+            max-width: 0;
+            opacity: 0;
+            overflow: hidden;
+            white-space: nowrap;
+            font-size: 0.78rem;
+            font-weight: 600;
+            transition: max-width 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease, margin 0.3s ease;
+        }
+
+        .software-dock:hover .software-item {
+            transform: scale(0.88);
+            opacity: 0.45;
+            filter: blur(2px);
+        }
+
+        .software-dock .software-item:hover {
+            transform: scale(1.06);
+            opacity: 1;
+            filter: blur(0);
+            padding-inline: 0.8rem;
+            border-color: rgba(56, 189, 248, 0.55);
+            box-shadow:
+                0 8px 24px -8px rgba(14, 165, 233, 0.35),
+                0 0 18px -4px rgba(56, 189, 248, 0.28);
+        }
+
+        .software-dock .software-item:hover .sw-label {
+            max-width: 115px;
+            opacity: 1;
+            margin-inline-start: 0.4rem;
+        }
+
+        /* Accordion */
+        .accordion-content {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .accordion-item.open .accordion-content {
+            grid-template-rows: 1fr;
+        }
+
+        .accordion-inner {
+            overflow: hidden;
+            padding-bottom: 0;
+            transition: padding-bottom 0.3s ease;
+        }
+
+        .accordion-item.open .accordion-inner {
+            padding-bottom: 1.1rem;
+        }
+
+        .accordion-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-item.open .accordion-icon {
+            transform: rotate(45deg);
+        }
+
+        /* Live wedding color look filters */
+        .look-preview {
+            transition: filter 0.35s ease;
+        }
+
+        .look-btn {
+            transition: filter 0.28s ease, opacity 0.28s ease, border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+        }
+
+        .look-btn.active {
+            background: rgba(255, 255, 255, 0.14);
+            border-color: rgba(255, 255, 255, 0.35);
+            color: #ffffff;
+        }
+
+        .look-btn:hover {
+            border-color: rgba(56, 189, 248, 0.5);
+            box-shadow: 0 0 16px -4px rgba(56, 189, 248, 0.32);
+        }
+
+        .grid:has(.look-btn:hover) .look-btn:not(:hover) {
+            filter: blur(1.2px);
+            opacity: 0.55;
+        }
+
+        /* Sibling focus blur across sections */
+        #hero .flex:has(> a:hover) > a:not(:hover) {
+            filter: blur(1.5px);
+            opacity: 0.45;
+        }
+
+        #hero .flex > a {
+            transition: filter 0.28s ease, opacity 0.28s ease, transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        #portfolio .grid:has(> .glass-card:hover) > .glass-card:not(:hover) {
+            filter: blur(2.2px);
+            opacity: 0.5;
+            transform: scale(0.985);
+        }
+
+        #portfolio .grid > .glass-card {
+            transition: filter 0.3s ease, opacity 0.3s ease, transform 0.3s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        #experience .grid:has(> .glass:hover) > .glass:not(:hover) {
+            filter: blur(1.8px);
+            opacity: 0.5;
+            transform: scale(0.985);
+        }
+
+        #experience .grid > .glass {
+            transition: filter 0.3s ease, opacity 0.3s ease, transform 0.3s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        #faq .space-y-3:has(> .accordion-item:hover) > .accordion-item:not(:hover) {
+            filter: blur(1.4px);
+            opacity: 0.55;
+            transform: scale(0.975);
+        }
+
+        #faq .space-y-3 > .accordion-item {
+            transition: filter 0.28s ease, opacity 0.28s ease, transform 0.28s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        #contact .space-y-3:has(> .contact-item:hover) > .contact-item:not(:hover) {
+            filter: blur(1.4px);
+            opacity: 0.5;
+        }
+
+        #contact .space-y-3 > .contact-item {
+            transition: filter 0.28s ease, opacity 0.28s ease, border-color 0.25s ease, background-color 0.25s ease;
+        }
+
+        html.light .look-btn.active {
+            color: #0369a1;
+            background: rgba(14, 165, 233, 0.14);
+        }
+
+        /* Toast */
+        #toast {
+            position: fixed;
+            bottom: 5.5rem;
+            left: 50%;
+            transform: translateX(-50%) translateY(24px);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.3s ease;
+            z-index: 60;
+        }
+
+        #toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        /* Flat video preview background */
+        .video-preview-flat {
+            background-color: #18181b;
+            background-image: none;
+        }
+
+        html.light .video-preview-flat {
+            background-color: #e4e4e7;
+            background-image: none;
+        }
+
+        /* Clean Dark Glassmorphism for header & floating mobile nav */
+        header > div.glass,
+        #mobile-nav > div.glass {
+            background: rgba(18, 18, 22, 0.82);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 12px 30px -16px rgba(0, 0, 0, 0.65);
+        }
+
+        html.light header > div.glass,
+        html.light #mobile-nav > div.glass {
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border: 1px solid rgba(24, 24, 27, 0.1);
+            box-shadow: 0 10px 26px -14px rgba(15, 23, 42, 0.12);
+        }
+
+        /* Text slider inside Card 1 of "مزیت همکاری" */
+        .niche-slider {
+            position: relative;
+            overflow: hidden;
+            height: 1.75rem;
+        }
+
+        .niche-slide {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+            pointer-events: none;
+        }
+
+        .niche-slide.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Subtle blue glow following the cursor */
+        #cursor-glow {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 170px;
+            height: 170px;
+            border-radius: 9999px;
+            pointer-events: none;
+            z-index: 1;
+            background: radial-gradient(circle, rgba(56, 189, 248, 0.085) 0%, rgba(14, 165, 233, 0.03) 45%, transparent 72%);
+            transform: translate3d(-50%, -50%, 0);
+            opacity: 0;
+            transition: opacity 0.25s ease;
+            will-change: transform, opacity;
+        }
+
+        html.light #cursor-glow {
+            background: radial-gradient(circle, rgba(14, 165, 233, 0.065) 0%, rgba(56, 189, 248, 0.025) 45%, transparent 72%);
+        }
+
+        @media (hover: none) and (pointer: coarse) {
+            #cursor-glow {
+                display: none;
+            }
+        }
+
+        /* Smooth Fade-Up Entrance & Scroll Reveal Animations */
+        .reveal-up {
+            opacity: 0;
+            transform: translateY(28px);
+            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+                        transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+
+        .reveal-up.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+        .delay-400 { transition-delay: 400ms; }
+
+        @media (prefers-reduced-motion: reduce) {
+            .reveal-up {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-sky-500/30 selection:text-sky-200">
+    <!-- Cursor Blue Glow -->
+    <div id="cursor-glow" aria-hidden="true"></div>
+
+    <!-- Mobile Bottom Dynamic Island Navigation -->
+    <nav id="mobile-nav" class="md:hidden fixed bottom-3 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-sm">
+        <div class="glass rounded-full px-1.5 py-1.5 flex items-center justify-between text-[11px] font-medium gap-1">
+            <a href="#hero" class="mobile-nav-link px-2.5 py-1.5 rounded-full transition" data-i18n="nav_home">معرفی</a>
+            <a href="#portfolio" class="mobile-nav-link px-2.5 py-1.5 rounded-full transition" data-i18n="nav_work">نمونه‌کارها</a>
+            <a href="#experience" class="mobile-nav-link px-2.5 py-1.5 rounded-full transition" data-i18n="nav_exp">مزایا</a>
+            <a href="#faq" class="mobile-nav-link px-2.5 py-1.5 rounded-full transition" data-i18n="nav_faq">سؤالات</a>
+            <a href="#contact" class="mobile-nav-link px-2.5 py-1.5 rounded-full transition" data-i18n="nav_contact">تماس</a>
+        </div>
+    </nav>
+
+    <!-- Desktop & Mobile Top Header -->
+    <header class="fixed top-3 md:top-4 left-1/2 -translate-x-1/2 z-50 w-[94%] max-w-5xl">
+        <div class="glass rounded-2xl md:rounded-full px-3.5 md:px-5 py-2.5 flex items-center justify-between gap-2">
+            <!-- Brand Text -->
+            <a href="#hero" class="font-bold text-sm md:text-base tracking-tight whitespace-nowrap flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-sky-400"></span>
+                <span data-i18n="brand_name">پارسا حبیبی</span>
+            </a>
+
+            <!-- Desktop Sliding Nav -->
+            <nav id="desktop-nav" class="hidden md:flex relative items-center gap-1 text-sm font-medium p-1 rounded-full">
+                <div id="nav-pill" class="nav-pill-bg"></div>
+                <a href="#hero" class="nav-link relative z-10 px-4 py-1.5 rounded-full transition" data-i18n="nav_home">معرفی</a>
+                <a href="#portfolio" class="nav-link relative z-10 px-4 py-1.5 rounded-full transition" data-i18n="nav_work">نمونه‌کارها</a>
+                <a href="#experience" class="nav-link relative z-10 px-4 py-1.5 rounded-full transition" data-i18n="nav_exp">مزایا</a>
+                <a href="#faq" class="nav-link relative z-10 px-4 py-1.5 rounded-full transition" data-i18n="nav_faq">سؤالات</a>
+                <a href="#contact" class="nav-link relative z-10 px-4 py-1.5 rounded-full transition" data-i18n="nav_contact">تماس</a>
+            </nav>
+
+            <!-- Controls -->
+            <div class="flex items-center gap-2">
+                <button id="theme-toggle" type="button" aria-label="Toggle Theme"
+                    class="w-9 h-9 rounded-full glass flex items-center justify-center hover:border-sky-400/60 transition">
+                    <svg id="theme-icon-sun" class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="4"></circle>
+                        <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41"></path>
+                    </svg>
+                    <svg id="theme-icon-moon" class="w-4 h-4 text-sky-600 hidden" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+                    </svg>
+                </button>
+
+                <button id="lang-toggle" type="button"
+                    class="h-9 min-w-[42px] px-3 rounded-full glass inline-flex items-center justify-center font-en leading-none text-xs font-bold tracking-wider hover:border-sky-400/60 transition">
+                    EN
+                </button>
+
+                <a href="#contact"
+                    class="hidden sm:inline-flex h-9 px-4 rounded-full bg-sky-500 hover:bg-sky-400 text-slate-950 font-semibold text-xs items-center transition"
+                    data-i18n="header_cta">سفارش پروژه</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 pt-20 md:pt-32 pb-28 md:pb-20 space-y-24">
+        <!-- Hero Section -->
+        <section id="hero" class="space-y-8">
+            <div class="py-6 sm:py-10 space-y-6 relative">
+                <div class="hero-badge reveal-up delay-100 inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                    <span data-i18n="hero_badge">آماده پذیرش پروژه جدید</span>
+                </div>
+
+                <div class="space-y-4 max-w-3xl">
+                    <h1 class="reveal-up delay-200 text-3xl sm:text-5xl font-extrabold leading-tight tracking-tight" data-i18n="hero_title">
+                        محمد پارسا حبیبی
+                    </h1>
+                    <p class="reveal-up delay-300 text-base sm:text-lg leading-relaxed text-[var(--text-muted)]" data-i18n="hero_subtitle">
+                        تدوینگر ویدیو با تمرکز بر رنگ و نور دقیق، ریتم تصویر و تایپوگرافی تمیز. هدف من ارائه ادیتی ساده، حرفه‌ای و قابل اعتماد است که پیام برند شما را بدون شلوغی اضافه، دقیق به مخاطب منتقل کند.
+                    </p>
+                </div>
+
+                <!-- Buttons + Software Dock -->
+                <div class="reveal-up delay-400 flex flex-wrap lg:flex-nowrap items-center gap-4 pt-2">
+                    <a href="#portfolio"
+                        class="px-6 py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm transition"
+                        data-i18n="hero_btn_work">مشاهده نمونه‌کارها</a>
+
+                    <a href="#contact"
+                        class="px-6 py-3 rounded-xl glass hover:border-sky-400/50 font-semibold text-sm transition"
+                        data-i18n="hero_btn_contact">تماس و سفارش</a>
+
+                    <!-- Bouncy Software Icons -->
+                    <div class="software-dock" aria-label="Software Stack">
+                        <div class="software-item glass">
+                            <span class="w-7 h-7 rounded-md bg-[#00005B] border border-[#9999FF]/50 text-[#9999FF] font-bold text-xs flex items-center justify-center shrink-0">Ae</span>
+                            <span class="sw-label" data-i18n="sw_ae">افتر افکت</span>
+                        </div>
+                        <div class="software-item glass">
+                            <span class="w-7 h-7 rounded-md bg-[#00005B] border border-[#9999FF]/50 text-[#9999FF] font-bold text-xs flex items-center justify-center shrink-0">Pr</span>
+                            <span class="sw-label" data-i18n="sw_pr">پریمیر پرو</span>
+                        </div>
+                        <div class="software-item glass">
+                            <span class="w-7 h-7 rounded-md bg-slate-900 border border-sky-400/40 flex items-center justify-center shrink-0">
+                                <svg class="w-4 h-4" viewBox="0 0 24 24">
+                                    <circle cx="12" cy="7.5" r="4" fill="#38bdf8" fill-opacity="0.9"></circle>
+                                    <circle cx="8" cy="14.5" r="4" fill="#22c55e" fill-opacity="0.9"></circle>
+                                    <circle cx="16" cy="14.5" r="4" fill="#f43f5e" fill-opacity="0.9"></circle>
+                                </svg>
+                            </span>
+                            <span class="sw-label" data-i18n="sw_dr">داوینچی ریزالو</span>
+                        </div>
+                        <div class="software-item glass">
+                            <span class="w-7 h-7 rounded-md bg-[#001E36] border border-[#31A8FF]/60 text-[#31A8FF] font-bold text-xs flex items-center justify-center shrink-0">Ps</span>
+                            <span class="sw-label" data-i18n="sw_ps">فتوشاپ</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Section -->
+        <section id="portfolio" class="space-y-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                <div>
+                    <h2 class="text-2xl sm:text-3xl font-bold" data-i18n="work_title">نمونه‌کارهای منتخب</h2>
+                </div>
+            </div>
+
+            <!-- 6 Vertical Cards Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- 1. Bahar Beauty Clinic -->
+                <article class="glass glass-card rounded-3xl p-4 sm:p-5 flex flex-col gap-4">
+                    <div class="video-preview-flat relative aspect-[9/16] w-full rounded-2xl overflow-hidden border border-white/10">
+                        <video class="w-full h-full object-cover" src="videos/bahar-clinic.mp4" autoplay muted loop playsinline preload="metadata"></video>
+                        <button type="button" onclick="toggleMute(this)" aria-label="Toggle Sound" class="mute-btn absolute bottom-3 right-3 z-20 w-9 h-9 rounded-full glass flex items-center justify-center text-white/90 hover:border-sky-400/60 transition">
+                            <svg class="icon-muted w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+                                <line x1="23" y1="9" x2="17" y2="15"></line>
+                                <line x1="17" y1="9" x2="23" y2="15"></line>
+                            </svg>
+                            <svg class="icon-unmuted w-4 h-4 hidden text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+                                <path d="M15.54 8.46a5 5 0 010 7.07"></path>
+                                <path d="M19.07 4.93a10 10 0 010 14.14"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <h3 class="text-lg font-bold" data-i18n="p1_title">کلینیک بیوتی‌تراپی بهار</h3>
+                            <span class="text-[11px] px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-400 border border-sky-400/30" data-i18n="p1_tag">افتر افکت</span>
+                        </div>
+                        <p class="text-sm leading-relaxed text-[var(--text-muted)]" data-i18n="p1_desc">
+                            به‌طور کامل با افتر افکت تدوین شده و تمرکز اصلی روی رنگ و نور جذاب و تصویربرداری با دوربین برای انتقال حس تمیز و لوکس کلینیک است.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- 2. Alef Pet Shop (+10M Views Badge & Carousel) -->
+                <article class="glass glass-card rounded-3xl p-4 sm:p-5 flex flex-col gap-4 relative">
+                    <div class="absolute top-7 right-7 z-20 px-3 py-1 rounded-full bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-extrabold text-[11px] shadow-lg" data-i18n="p2_badge">
+                        +۱۰ میلیون ویو
+                    </div>
+                    <div class="video-preview-flat relative aspect-[9/16] w-full rounded-2xl overflow-hidden border border-white/10">
+                        <video id="carousel-petshop-video" class="w-full h-full object-cover" src="videos/alef-petshop-1.mp4" autoplay muted loop playsinline preload="metadata"></video>
+                        <button type="button" onclick="toggleMute(this)" aria-label="Toggle Sound" class="mute-btn absolute bottom-3 right-3 z-20 w-9 h-9 rounded-full glass flex items-center justify-center text-white/90 hover:border-sky-400/60 transition">
+                            <svg class="icon-muted w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+                                <line x1="23" y1="9" x2="17" y2="15"></line>
+                                <line x1="17" y1="9" x2="23" y2="15"></line>
+                            </svg>
+                            <svg class="icon-unmuted w-4 h-4 hidden text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+                                <path d="M15.54 8.46a5 5 0 010 7.07"></path>
+                                <path d="M19.07 4.93a10 10 0 010 14.14"></path>
+                            </svg>
+                        </button>
+                        <div class="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2" dir="ltr">
+                            <button type="button" onclick="changeSlide('petshop', -1)" aria-label="Previous" class="w-8 h-8 rounded-full bg-sky-500 hover:bg-sky-400 text-slate-950 flex items-center justify-center shadow-lg transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                            </button>
+                            <div id="carousel-petshop-dots" class="flex gap-1.5 items-center px-1"></div>
+                            <button type="button" onclick="changeSlide('petshop', 1)" aria-label="Next" class="w-8 h-8 rounded-full bg-sky-500 hover:bg-sky-400 text-slate-950 flex items-center justify-center shadow-lg transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <h3 class="text-lg font-bold" data-i18n="p2_title">پت‌شاپ الف</h3>
+                            <span class="text-[11px] px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-400 border border-sky-400/30" data-i18n="p2_tag">پریمیر + AI</span>
+                        </div>
+                        <p id="carousel-petshop-label" class="text-xs font-medium text-sky-400">پت‌شاپ الف · ویدیوی ۱ از ۲</p>
+                        <p class="text-sm leading-relaxed text-[var(--text-muted)]" data-i18n="p2_desc">
+                            تدوین‌شده با پریمیر همراه با تصاویر اختصاصی ساخته‌شده با هوش مصنوعی و استایل تایپوگرافی منحصربه‌فرد. رنگ ویدیو و زیرنویس بر اساس هر کاراکتر تغییر می‌کند تا حس درستی به مخاطب منتقل شود.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- 3. Dr. Alireza Amani (Carousel) -->
+                <article class="glass glass-card rounded-3xl p-4 sm:p-5 flex flex-col gap-4">
+                    <div class="video-preview-flat relative aspect-[9/16] w-full rounded-2xl overflow-hidden border border-white/10">
+                        <video id="carousel-amani-video" class="w-full h-full object-cover" src="videos/amani-1.mp4" autoplay muted loop playsinline preload="metadata"></video>
+                        <button type="button" onclick="toggleMute(this)" aria-label="Toggle Sound" class="mute-btn absolute bottom-3 right-3 z-20 w-9 h-9 rounded-full glass flex items-center justify-center text-white/90 hover:border-sky-400/60 transition">
+                            <svg class="icon-muted w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+                                <line x1="23" y1="9" x2="17" y2="15"></line>
+                                <line x1="17" y1="9" x2="23" y2="15"></line>
+                            </svg>
+                            <svg class="icon-unmuted w-4 h-4 hidden text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+                                <path d="M15.54 8.46a5 5 0 010 7.07"></path>
+                                <path d="M19.07 4.93a10 10 0 010 14.14"></path>
+                            </svg>
+                        </button>
+                        <div class="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2" dir="ltr">
+                            <button type="button" onclick="changeSlide('amani', -1)" aria-label="Previous" class="w-8 h-8 rounded-full bg-sky-500 hover:bg-sky-400 text-slate-950 flex items-center justify-center shadow-lg transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                            </button>
+                            <div id="carousel-amani-dots" class="flex gap-1.5 items-center px-1"></div>
+                            <button type="button" onclick="changeSlide('amani', 1)" aria-label="Next" class="w-8 h-8 rounded-full bg-sky-500 hover:bg-sky-400 text-slate-950 flex items-center justify-center shadow-lg transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <h3 class="text-lg font-bold" data-i18n="p3_title">دکتر علیرضا امانی (ارتوپدی)</h3>
+                            <span class="text-[11px] px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-400 border border-sky-400/30" data-i18n="p3_tag">پریمیر / افتر افکت</span>
+                        </div>
+                        <p id="carousel-amani-label" class="text-xs font-medium text-sky-400">دکتر علیرضا امانی · ویدیوی ۱ از ۲</p>
+                        <p class="text-sm leading-relaxed text-[var(--text-muted)]" data-i18n="p3_desc">
+                            تمرکز روی ادیت ساده، قابل فهم و جذب مشتری با حجم محتوای بالا؛ مناسب مخاطبان مسن‌تر که از ادیت‌های شلوغ فاصله می‌گیرند.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- 4. Mijan Store -->
+                <article class="glass glass-card rounded-3xl p-4 sm:p-5 flex flex-col gap-4">
+                    <div class="video-preview-flat relative aspect-[9/16] w-full rounded-2xl overflow-hidden border border-white/10">
+                        <video class="w-full h-full object-cover" src="videos/mijan.mp4" autoplay muted loop playsinline preload="metadata"></video>
+                        <button type="button" onclick="toggleMute(this)" aria-label="Toggle Sound" class="mute-btn absolute bottom-3 right-3 z-20 w-9 h-9 rounded-full glass flex items-center justify-center text-white/90 hover:border-sky-400/60 transition">
+                            <svg class="icon-muted w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+                                <line x1="23" y1="9" x2="17" y2="15"></line>
+                                <line x1="17" y1="9" x2="23" y2="15"></line>
+                            </svg>
+                            <svg class="icon-unmuted w-4 h-4 hidden text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+                                <path d="M15.54 8.46a5 5 0 010 7.07"></path>
+                                <path d="M19.07 4.93a10 10 0 010 14.14"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <h3 class="text-lg font-bold" data-i18n="p4_title">فروشگاه میجان</h3>
+                            <span class="text-[11px] px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-400 border border-sky-400/30" data-i18n="p4_tag">پریمیر</span>
+                        </div>
+                        <p class="text-sm leading-relaxed text-[var(--text-muted)]" data-i18n="p4_desc">
+                            فروشگاه کیف، کفش و پوشاک زنانه؛ رنگ و نور هر ویدیو دقیقاً متناسب با حال‌وهوای محتوا و هویت بصری صفحه تنظیم شده است.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- 5. Wedding Halls (Carousel) -->
+                <article class="glass glass-card rounded-3xl p-4 sm:p-5 flex flex-col gap-4">
+                    <div class="video-preview-flat relative aspect-[9/16] w-full rounded-2xl overflow-hidden border border-white/10">
+                        <video id="carousel-wedding-video" class="w-full h-full object-cover" src="videos/wedding-1.mp4" autoplay muted loop playsinline preload="metadata"></video>
+                        <button type="button" onclick="toggleMute(this)" aria-label="Toggle Sound" class="mute-btn absolute bottom-3 right-3 z-20 w-9 h-9 rounded-full glass flex items-center justify-center text-white/90 hover:border-sky-400/60 transition">
+                            <svg class="icon-muted w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+                                <line x1="23" y1="9" x2="17" y2="15"></line>
+                                <line x1="17" y1="9" x2="23" y2="15"></line>
+                            </svg>
+                            <svg class="icon-unmuted w-4 h-4 hidden text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+                                <path d="M15.54 8.46a5 5 0 010 7.07"></path>
+                                <path d="M19.07 4.93a10 10 0 010 14.14"></path>
+                            </svg>
+                        </button>
+                        <div class="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2" dir="ltr">
+                            <button type="button" onclick="changeSlide('wedding', -1)" aria-label="Previous" class="w-8 h-8 rounded-full bg-sky-500 hover:bg-sky-400 text-slate-950 flex items-center justify-center shadow-lg transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+                            </button>
+                            <div id="carousel-wedding-dots" class="flex gap-1.5 items-center px-1"></div>
+                            <button type="button" onclick="changeSlide('wedding', 1)" aria-label="Next" class="w-8 h-8 rounded-full bg-sky-500 hover:bg-sky-400 text-slate-950 flex items-center justify-center shadow-lg transition">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <h3 class="text-lg font-bold" data-i18n="p5_title">دو سالن عروسی</h3>
+                            <span class="text-[11px] px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-400 border border-sky-400/30" data-i18n="p5_tag">پریمیر / افتر افکت</span>
+                        </div>
+                        <p id="carousel-wedding-label" class="text-xs font-medium text-sky-400">سالن عروسی ۱ · ویدیوی ۱ از ۲</p>
+                        <p class="text-sm leading-relaxed text-[var(--text-muted)]" data-i18n="p5_desc">
+                            زیرنویس ساده، تصویر خوب و تدوینی شیک و منظم که بدون شلوغی اضافه، زیبایی بصری مراسم را به شکل چشم‌نواز نمایش می‌دهد.
+                        </p>
+                    </div>
+                </article>
+
+                <!-- 6. Home Appliances -->
+                <article class="glass glass-card rounded-3xl p-4 sm:p-5 flex flex-col gap-4">
+                    <div class="video-preview-flat relative aspect-[9/16] w-full rounded-2xl overflow-hidden border border-white/10">
+                        <video class="w-full h-full object-cover" src="videos/home-appliances.mp4" autoplay muted loop playsinline preload="metadata"></video>
+                        <button type="button" onclick="toggleMute(this)" aria-label="Toggle Sound" class="mute-btn absolute bottom-3 right-3 z-20 w-9 h-9 rounded-full glass flex items-center justify-center text-white/90 hover:border-sky-400/60 transition">
+                            <svg class="icon-muted w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+                                <line x1="23" y1="9" x2="17" y2="15"></line>
+                                <line x1="17" y1="9" x2="23" y2="15"></line>
+                            </svg>
+                            <svg class="icon-unmuted w-4 h-4 hidden text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+                                <path d="M15.54 8.46a5 5 0 010 7.07"></path>
+                                <path d="M19.07 4.93a10 10 0 010 14.14"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <div class="space-y-2">
+                        <div class="flex items-center justify-between gap-2">
+                            <h3 class="text-lg font-bold" data-i18n="p6_title">فروشگاه لوازم خانگی</h3>
+                            <span class="text-[11px] px-2.5 py-1 rounded-full bg-sky-500/15 text-sky-400 border border-sky-400/30" data-i18n="p6_tag">پریمیر</span>
+                        </div>
+                        <p class="text-sm leading-relaxed text-[var(--text-muted)]" data-i18n="p6_desc">
+                            ترکیب زیرنویس ساده، رنگ‌بندی چشمگیر و تدوین پایه که در مدت زمان کوتاه بازخورد و بازدید بسیار خوبی به همراه داشته است.
+                        </p>
+                    </div>
+                </article>
+            </div>
+
+            <!-- 16:9 Live Color Grading Switcher -->
+            <article class="glass glass-card rounded-3xl p-4 sm:p-6 space-y-5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h3 class="text-xl font-bold" data-i18n="cg_title">نمونه اصلاح رنگ</h3>
+                        <p class="text-sm text-[var(--text-muted)] mt-1" data-i18n="cg_subtitle">پخش به‌صورت لوپ؛ روی هر استایل بزنید تا همان لحظه تغییر رنگ را ببینید.</p>
+                    </div>
+                    <span id="look-active-name" class="self-start sm:self-auto text-xs px-3 py-1 rounded-full bg-sky-500/15 text-sky-400 border border-sky-400/30">تاییدشده کارفرما</span>
+                </div>
+
+                <div class="video-preview-flat relative aspect-video w-full rounded-2xl overflow-hidden border border-white/10">
+                    <video id="look-preview" class="look-preview w-full h-full object-cover" src="videos/grading-base.mp4" autoplay muted loop playsinline preload="metadata"></video>
+                    <button type="button" onclick="toggleMute(this)" aria-label="Toggle Sound" class="mute-btn absolute bottom-3 right-3 z-20 w-9 h-9 rounded-full glass flex items-center justify-center text-white/90 hover:border-sky-400/60 transition">
+                        <svg class="icon-muted w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+                            <line x1="23" y1="9" x2="17" y2="15"></line>
+                            <line x1="17" y1="9" x2="23" y2="15"></line>
+                        </svg>
+                        <svg class="icon-unmuted w-4 h-4 hidden text-sky-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path d="M11 5L6 9H2v6h4l5 4V5z"></path>
+                            <path d="M15.54 8.46a5 5 0 010 7.07"></path>
+                            <path d="M19.07 4.93a10 10 0 010 14.14"></path>
+                        </svg>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                    <button type="button" onclick="selectLook(0)" class="look-btn active px-3 py-2.5 rounded-xl glass text-xs font-semibold transition" data-i18n="look_0">۱. تاییدشده کارفرما</button>
+                    <button type="button" onclick="selectLook(1)" class="look-btn px-3 py-2.5 rounded-xl glass text-xs font-semibold transition" data-i18n="look_1">۲. گرم و سینمایی</button>
+                    <button type="button" onclick="selectLook(2)" class="look-btn px-3 py-2.5 rounded-xl glass text-xs font-semibold transition" data-i18n="look_2">۳. سرد و مدرن</button>
+                    <button type="button" onclick="selectLook(3)" class="look-btn px-3 py-2.5 rounded-xl glass text-xs font-semibold transition" data-i18n="look_3">۴. کنتراست بالا</button>
+                </div>
+            </article>
+        </section>
+
+        <!-- Why Work With Me Section (Text-Only + Niche Slider) -->
+        <section id="experience" class="space-y-6">
+            <div>
+                <h2 class="text-2xl sm:text-3xl font-bold" data-i18n="exp_title">مزیت همکاری</h2>
+                <p class="text-sm text-[var(--text-muted)] mt-1" data-i18n="exp_subtitle">چرا برندها و پیج‌ها برای ادیت مستمر و حرفه‌ای روی من حساب می‌کنند؟</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+                <!-- Card 1: Text-only with sliding collaboration niches -->
+                <article class="glass glass-card rounded-3xl p-6 flex flex-col justify-between gap-5">
+                    <div class="space-y-2.5">
+                        <h3 class="text-lg font-bold" data-i18n="exp1_title">محتوای اینستاگرام و ریلز</h3>
+                        <p class="text-sm leading-relaxed text-[var(--text-muted)]" data-i18n="exp1_desc">همکاری مستمر با پیج‌های مختلف با تمرکز بر نرخ نگهداشت مخاطب و تحویل منظم.</p>
+                    </div>
+                    <div class="pt-3 border-t border-white/10">
+                        <div id="niche-slider" class="niche-slider text-sm font-semibold text-sky-400"></div>
+                    </div>
+                </article>
+
+                <!-- Card 2: Text-only -->
+                <article class="glass glass-card rounded-3xl p-6 flex flex-col justify-between gap-5">
+                    <div class="space-y-2.5">
+                        <h3 class="text-lg font-bold" data-i18n="exp2_title">اصلاح رنگ و نور تخصصی</h3>
+                        <p class="text-sm leading-relaxed text-[var(--text-muted)]" data-i18n="exp2_desc">تنظیم دقیق رنگ، کنتراست و فضای بصری هر پروژه بر اساس هویت برند و حس ویدیو.</p>
+                    </div>
+                    <div class="pt-3 border-t border-white/10 text-xs text-[var(--text-muted)]" data-i18n="exp2_note">
+                        DaVinci Resolve · Color Grading
+                    </div>
+                </article>
+
+                <!-- Card 3: Text-only -->
+                <article class="glass glass-card rounded-3xl p-6 flex flex-col justify-between gap-5">
+                    <div class="space-y-2.5">
+                        <h3 class="text-lg font-bold" data-i18n="exp3_title">تدوین منعطف با پریمیر و افتر افکت</h3>
+                        <p class="text-sm leading-relaxed text-[var(--text-muted)]" data-i18n="exp3_desc">از ادیت‌های ساده و مؤثر تا موشن‌گرافیک، تایپوگرافی اختصاصی و ترکیب با تصاویر AI.</p>
+                    </div>
+                    <div class="pt-3 border-t border-white/10 text-xs text-[var(--text-muted)]" data-i18n="exp3_note">
+                        موشن‌گرافیک، تایپوگرافی و تصاویر AI
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="space-y-6">
+            <h2 class="text-2xl sm:text-3xl font-bold" data-i18n="faq_title">سؤالات کوتاه</h2>
+            <div class="space-y-3">
+                <div class="accordion-item glass rounded-2xl px-5">
+                    <button type="button" onclick="toggleAccordion(this)" class="w-full py-4 flex items-center justify-between gap-4 text-start font-semibold text-sm sm:text-base">
+                        <span data-i18n="q1_title">با چه نرم‌افزارهایی کار می‌کنید؟</span>
+                        <span class="accordion-icon text-sky-400 text-xl leading-none">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-inner text-sm text-[var(--text-muted)] leading-relaxed" data-i18n="q1_desc">
+                            ابزار اصلی من Adobe Premiere Pro و After Effects است و برای اصلاح رنگ از DaVinci Resolve و برای آماده‌سازی المان‌ها از Photoshop استفاده می‌کنم.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item glass rounded-2xl px-5">
+                    <button type="button" onclick="toggleAccordion(this)" class="w-full py-4 flex items-center justify-between gap-4 text-start font-semibold text-sm sm:text-base">
+                        <span data-i18n="q2_title">امکان همکاری ماهانه و پکیجی وجود دارد؟</span>
+                        <span class="accordion-icon text-sky-400 text-xl leading-none">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-inner text-sm text-[var(--text-muted)] leading-relaxed" data-i18n="q2_desc">
+                            بله، همکاری به‌صورت ماهانه (پکیج‌های ۱۰ یا ۱۵ ویدیویی) هم از نظر نظم انتشار و هم از نظر هزینه برای کارفرما به‌صرفه‌تر است.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item glass rounded-2xl px-5">
+                    <button type="button" onclick="toggleAccordion(this)" class="w-full py-4 flex items-center justify-between gap-4 text-start font-semibold text-sm sm:text-base">
+                        <span data-i18n="q3_title">فایل‌های خام و خروجی چطور ارسال می‌شوند؟</span>
+                        <span class="accordion-icon text-sky-400 text-xl leading-none">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-inner text-sm text-[var(--text-muted)] leading-relaxed" data-i18n="q3_desc">
+                            در حال حاضر فایل‌های خام و خروجی‌های نهایی از طریق تلگرام جابه‌جا می‌شوند. قابلیت آپلود مستقیم ویدیو در سایت نیز به‌عنوان برنامه آینده در نظر گرفته شده است.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item glass rounded-2xl px-5">
+                    <button type="button" onclick="toggleAccordion(this)" class="w-full py-4 flex items-center justify-between gap-4 text-start font-semibold text-sm sm:text-base">
+                        <span data-i18n="q4_title">مدت زمان تحویل هر ویدیو چقدره؟</span>
+                        <span class="accordion-icon text-sky-400 text-xl leading-none">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-inner text-sm text-[var(--text-muted)] leading-relaxed" data-i18n="q4_desc">
+                            بستگی به پیچیدگی ویدیو و حجم کاری دارد، اما به‌طور میانگین بین ۲ تا ۳ روز زمان می‌برد تا بدقولی پیش نیاید (ممکن است زودتر هم آماده شود). برای کارهای فوری هزینه بالاتر خواهد بود.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item glass rounded-2xl px-5">
+                    <button type="button" onclick="toggleAccordion(this)" class="w-full py-4 flex items-center justify-between gap-4 text-start font-semibold text-sm sm:text-base">
+                        <span data-i18n="q5_title">تعداد اصلاحات (ادیت مجدد) چطور محاسبه می‌شود؟</span>
+                        <span class="accordion-icon text-sky-400 text-xl leading-none">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-inner text-sm text-[var(--text-muted)] leading-relaxed" data-i18n="q5_desc">
+                            معمولاً ۲ تا ۳ اصلاحیه در نظر گرفته می‌شود. اصلاحیه‌های ریز حتی اگر تعدادشان بیشتر شود رایگان است، اما اصلاحیه‌های سنگین شامل هزینه جداگانه می‌شود.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item glass rounded-2xl px-5">
+                    <button type="button" onclick="toggleAccordion(this)" class="w-full py-4 flex items-center justify-between gap-4 text-start font-semibold text-sm sm:text-base">
+                        <span data-i18n="q6_title">هزینه و نحوه تسویه حساب چطور است؟</span>
+                        <span class="accordion-icon text-sky-400 text-xl leading-none">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-inner text-sm text-[var(--text-muted)] leading-relaxed" data-i18n="q6_desc">
+                            در همکاری از طریق ادمین‌ها، ابتدای ماه پیش‌پرداخت انجام می‌شود و پایان ماه تسویه کامل صورت می‌گیرد. در همکاری مستقیم، شرایط پرداخت در قرارداد توافق می‌شود.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item glass rounded-2xl px-5">
+                    <button type="button" onclick="toggleAccordion(this)" class="w-full py-4 flex items-center justify-between gap-4 text-start font-semibold text-sm sm:text-base">
+                        <span data-i18n="q7_title">آیا سناریو، ایده‌پردازی یا فیلم‌برداری هم انجام می‌دهید؟</span>
+                        <span class="accordion-icon text-sky-400 text-xl leading-none">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-inner text-sm text-[var(--text-muted)] leading-relaxed" data-i18n="q7_desc">
+                            سناریو و ایده‌پردازی توسط ادمین‌ها انجام می‌شود؛ اما فیلم‌برداری را می‌توانم به‌صورت محدود و با توافق قبلی انجام دهم.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item glass rounded-2xl px-5">
+                    <button type="button" onclick="toggleAccordion(this)" class="w-full py-4 flex items-center justify-between gap-4 text-start font-semibold text-sm sm:text-base">
+                        <span data-i18n="q8_title">آیا پروژه تک‌ویدیو هم قبول می‌کنید؟</span>
+                        <span class="accordion-icon text-sky-400 text-xl leading-none">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-inner text-sm text-[var(--text-muted)] leading-relaxed" data-i18n="q8_desc">
+                            بله، تک‌ویدیو هم پذیرفته می‌شود ولی هزینه هر ویدیو بالاتر خواهد بود. گرفتن پکیج‌های ۱۰ یا ۱۵ تایی بسیار به‌صرفه‌تر است.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item glass rounded-2xl px-5">
+                    <button type="button" onclick="toggleAccordion(this)" class="w-full py-4 flex items-center justify-between gap-4 text-start font-semibold text-sm sm:text-base">
+                        <span data-i18n="q9_title">آیا فایل پروژه (پریمیر/افتر افکت) هم تحویل می‌دهید؟</span>
+                        <span class="accordion-icon text-sky-400 text-xl leading-none">+</span>
+                    </button>
+                    <div class="accordion-content">
+                        <div class="accordion-inner text-sm text-[var(--text-muted)] leading-relaxed" data-i18n="q9_desc">
+                            به‌صورت پیش‌فرض فقط خروجی نهایی تحویل داده می‌شود. در صورت نیاز به فایل باز پروژه، هزینه جداگانه‌ای محاسبه خواهد شد.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="space-y-6">
+            <div class="py-4 sm:py-6">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <div class="lg:col-span-5 space-y-6">
+                        <div class="space-y-2">
+                            <h2 class="text-2xl sm:text-3xl font-bold" data-i18n="contact_title">تماس و سفارش پروژه</h2>
+                            <p class="text-sm leading-relaxed text-[var(--text-muted)]" data-i18n="contact_subtitle">برای هماهنگی همکاری یا دریافت مشاوره از طریق راه‌های زیر پیام دهید.</p>
+                        </div>
+
+                        <div class="space-y-3">
+                            <button type="button" onclick="copyText('parsahabibi424@gmail.com')"
+                                class="contact-item w-full rounded-2xl p-4 flex items-center justify-between gap-3 text-start">
+                                <div class="space-y-0.5 min-w-0">
+                                    <p class="text-xs text-sky-400 font-semibold" data-i18n="email_label">ایمیل</p>
+                                    <p class="text-sm font-medium truncate">parsahabibi424@gmail.com</p>
+                                </div>
+                                <span class="shrink-0 text-[11px] px-2.5 py-1 rounded-lg bg-sky-500/10 text-sky-400 border border-sky-400/20" data-i18n="copy_btn">کپی</span>
+                            </button>
+
+                            <button type="button" onclick="copyText('@Parsahabibibozorg')"
+                                class="contact-item w-full rounded-2xl p-4 flex items-center justify-between gap-3 text-start">
+                                <div class="space-y-0.5 min-w-0">
+                                    <p class="text-xs text-sky-400 font-semibold" data-i18n="tg_label">تلگرام</p>
+                                    <p class="text-sm font-medium truncate" dir="ltr">@Parsahabibibozorg</p>
+                                </div>
+                                <span class="shrink-0 text-[11px] px-2.5 py-1 rounded-lg bg-sky-500/10 text-sky-400 border border-sky-400/20" data-i18n="copy_btn">کپی</span>
+                            </button>
+
+                            <button type="button" onclick="copyText('@parsaha6i6i')"
+                                class="contact-item w-full rounded-2xl p-4 flex items-center justify-between gap-3 text-start">
+                                <div class="space-y-0.5 min-w-0">
+                                    <p class="text-xs text-sky-400 font-semibold" data-i18n="ig_label">اینستاگرام</p>
+                                    <p class="text-sm font-medium truncate" dir="ltr">@parsaha6i6i</p>
+                                </div>
+                                <span class="shrink-0 text-[11px] px-2.5 py-1 rounded-lg bg-sky-500/10 text-sky-400 border border-sky-400/20" data-i18n="copy_btn">کپی</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="lg:col-span-7 contact-item rounded-2xl p-6 sm:p-8 flex flex-col justify-between gap-6">
+                        <div class="space-y-3">
+                            <div class="w-12 h-12 rounded-2xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400">
+                                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
+                                </svg>
+                            </div>
+                            <h3 class="text-xl sm:text-2xl font-bold" data-i18n="tg_card_title">ورود سریع به تلگرام</h3>
+                            <p class="text-sm leading-relaxed text-[var(--text-muted)]" data-i18n="tg_card_desc">
+                                برای هماهنگی سریع‌تر پروژه، ارسال نمونه یا استعلام هزینه، مستقیم در تلگرام پیام دهید. معمولاً در کوتاه‌ترین زمان پاسخ می‌دهم.
+                            </p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-3">
+                            <a id="tg-direct-link" href="#" target="_blank" rel="noopener noreferrer"
+                                class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-sm shadow-lg shadow-sky-500/20 transition">
+                                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                                    <path d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/>
+                                </svg>
+                                <span data-i18n="tg_card_btn">شروع چت در تلگرام</span>
+                            </a>
+                            <span class="text-xs text-[var(--text-muted)] font-en" dir="ltr">@Parsahabibibozorg</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="glass px-4 py-2 rounded-full text-xs font-semibold text-sky-300 border-sky-400/40"></div>
+
+    <script>
+        let currentLang = 'fa';
+
+        const translations = {
+            fa: {
+                brand_name: 'پارسا حبیبی',
+                nav_home: 'معرفی',
+                nav_work: 'نمونه‌کارها',
+                nav_exp: 'مزایا',
+                nav_faq: 'سؤالات',
+                nav_contact: 'تماس',
+                header_cta: 'سفارش پروژه',
+                hero_badge: 'آماده پذیرش پروژه جدید',
+                hero_title: 'محمد پارسا حبیبی',
+                hero_subtitle: 'تدوینگر ویدیو با تمرکز بر رنگ و نور دقیق، ریتم تصویر و تایپوگرافی تمیز. هدف من ارائه ادیتی ساده، حرفه‌ای و قابل اعتماد است که پیام برند شما را بدون شلوغی اضافه، دقیق به مخاطب منتقل کند.',
+                hero_btn_work: 'مشاهده نمونه‌کارها',
+                hero_btn_contact: 'تماس و سفارش',
+                sw_ae: 'افتر افکت',
+                sw_pr: 'پریمیر پرو',
+                sw_dr: 'داوینچی ریزالو',
+                sw_ps: 'فتوشاپ',
+                work_title: 'نمونه‌کارهای منتخب',
+                placeholder_916: 'جایگاه ویدیو (۹:۱۶)',
+                p1_title: 'کلینیک بیوتی‌تراپی بهار',
+                p1_tag: 'افتر افکت',
+                p1_desc: 'به‌طور کامل با افتر افکت تدوین شده و تمرکز اصلی روی رنگ و نور جذاب و تصویربرداری با دوربین برای انتقال حس تمیز و لوکس کلینیک است.',
+                p2_badge: '+۱۰ میلیون ویو',
+                p2_title: 'پت‌شاپ الف',
+                p2_tag: 'پریمیر + AI',
+                p2_desc: 'تدوین‌شده با پریمیر همراه با تصاویر اختصاصی ساخته‌شده با هوش مصنوعی و استایل تایپوگرافی منحصربه‌فرد. رنگ ویدیو و زیرنویس بر اساس هر کاراکتر تغییر می‌کند تا حس درستی به مخاطب منتقل شود.',
+                p3_title: 'دکتر علیرضا امانی (ارتوپدی)',
+                p3_tag: 'پریمیر / افتر افکت',
+                p3_desc: 'تمرکز روی ادیت ساده، قابل فهم و جذب مشتری با حجم محتوای بالا؛ مناسب مخاطبان مسن‌تر که از ادیت‌های شلوغ فاصله می‌گیرند.',
+                p4_title: 'فروشگاه میجان',
+                p4_tag: 'پریمیر',
+                p4_desc: 'فروشگاه کیف، کفش و پوشاک زنانه؛ رنگ و نور هر ویدیو دقیقاً متناسب با حال‌وهوای محتوا و هویت بصری صفحه تنظیم شده است.',
+                p5_title: 'دو سالن عروسی',
+                p5_tag: 'پریمیر / افتر افکت',
+                p5_desc: 'زیرنویس ساده، تصویر خوب و تدوینی شیک و منظم که بدون شلوغی اضافه، زیبایی بصری مراسم را به شکل چشم‌نواز نمایش می‌دهد.',
+                p6_title: 'فروشگاه لوازم خانگی',
+                p6_tag: 'پریمیر',
+                p6_desc: 'ترکیب زیرنویس ساده، رنگ‌بندی چشمگیر و تدوین پایه که در مدت زمان کوتاه بازخورد و بازدید بسیار خوبی به همراه داشته است.',
+                cg_title: 'نمونه اصلاح رنگ',
+                cg_subtitle: 'پخش به‌صورت لوپ؛ روی هر استایل بزنید تا همان لحظه تغییر رنگ را ببینید.',
+                look_0: '۱. تاییدشده کارفرما',
+                look_1: '۲. گرم و سینمایی',
+                look_2: '۳. سرد و مدرن',
+                look_3: '۴. کنتراست بالا',
+                exp_title: 'مزیت همکاری',
+                exp_subtitle: 'چرا برندها و پیج‌ها برای ادیت مستمر و حرفه‌ای روی من حساب می‌کنند؟',
+                exp1_title: 'محتوای اینستاگرام و ریلز',
+                exp1_desc: 'همکاری مستمر با پیج‌های مختلف با تمرکز بر نرخ نگهداشت مخاطب و تحویل منظم.',
+                exp2_title: 'اصلاح رنگ و نور تخصصی',
+                exp2_desc: 'تنظیم دقیق رنگ، کنتراست و فضای بصری هر پروژه بر اساس هویت برند و حس ویدیو.',
+                exp2_note: 'DaVinci Resolve · Color Grading',
+                exp3_title: 'تدوین منعطف با پریمیر و افتر افکت',
+                exp3_desc: 'از ادیت‌های ساده و مؤثر تا موشن‌گرافیک، تایپوگرافی اختصاصی و ترکیب با تصاویر AI.',
+                exp3_note: 'موشن‌گرافیک، تایپوگرافی و تصاویر AI',
+                faq_title: 'سؤالات کوتاه',
+                q1_title: 'با چه نرم‌افزارهایی کار می‌کنید؟',
+                q1_desc: 'ابزار اصلی من Adobe Premiere Pro و After Effects است و برای اصلاح رنگ از DaVinci Resolve و برای آماده‌سازی المان‌ها از Photoshop استفاده می‌کنم.',
+                q2_title: 'امکان همکاری ماهانه و پکیجی وجود دارد؟',
+                q2_desc: 'بله، همکاری به‌صورت ماهانه (پکیج‌های ۱۰ یا ۱۵ ویدیویی) هم از نظر نظم انتشار و هم از نظر هزینه برای کارفرما به‌صرفه‌تر است.',
+                q3_title: 'فایل‌های خام و خروجی چطور ارسال می‌شوند؟',
+                q3_desc: 'در حال حاضر فایل‌های خام و خروجی‌های نهایی از طریق تلگرام جابه‌جا می‌شوند. قابلیت آپلود مستقیم ویدیو در سایت نیز به‌عنوان برنامه آینده در نظر گرفته شده است.',
+                q4_title: 'مدت زمان تحویل هر ویدیو چقدره؟',
+                q4_desc: 'بستگی به پیچیدگی ویدیو و حجم کاری دارد، اما به‌طور میانگین بین ۲ تا ۳ روز زمان می‌برد تا بدقولی پیش نیاید (ممکن است زودتر هم آماده شود). برای کارهای فوری هزینه بالاتر خواهد بود.',
+                q5_title: 'تعداد اصلاحات (ادیت مجدد) چطور محاسبه می‌شود؟',
+                q5_desc: 'معمولاً ۲ تا ۳ اصلاحیه در نظر گرفته می‌شود. اصلاحیه‌های ریز حتی اگر تعدادشان بیشتر شود رایگان است، اما اصلاحیه‌های سنگین شامل هزینه جداگانه می‌شود.',
+                q6_title: 'هزینه و نحوه تسویه حساب چطور است؟',
+                q6_desc: 'در همکاری از طریق ادمین‌ها، ابتدای ماه پیش‌پرداخت انجام می‌شود و پایان ماه تسویه کامل صورت می‌گیرد. در همکاری مستقیم، شرایط پرداخت در قرارداد توافق می‌شود.',
+                q7_title: 'آیا سناریو، ایده‌پردازی یا فیلم‌برداری هم انجام می‌دهید؟',
+                q7_desc: 'سناریو و ایده‌پردازی توسط ادمین‌ها انجام می‌شود؛ اما فیلم‌برداری را می‌توانم به‌صورت محدود و با توافق قبلی انجام دهم.',
+                q8_title: 'آیا پروژه تک‌ویدیو هم قبول می‌کنید؟',
+                q8_desc: 'بله، تک‌ویدیو هم پذیرفته می‌شود ولی هزینه هر ویدیو بالاتر خواهد بود. گرفتن پکیج‌های ۱۰ یا ۱۵ تایی بسیار به‌صرفه‌تر است.',
+                q9_title: 'آیا فایل پروژه (پریمیر/افتر افکت) هم تحویل می‌دهید؟',
+                q9_desc: 'به‌صورت پیش‌فرض فقط خروجی نهایی تحویل داده می‌شود. در صورت نیاز به فایل باز پروژه، هزینه جداگانه‌ای محاسبه خواهد شد.',
+                contact_title: 'تماس و سفارش پروژه',
+                contact_subtitle: 'برای هماهنگی همکاری یا دریافت مشاوره از طریق راه‌های زیر پیام دهید.',
+                email_label: 'ایمیل',
+                tg_label: 'تلگرام',
+                ig_label: 'اینستاگرام',
+                copy_btn: 'کپی',
+                tg_card_title: 'ورود سریع به تلگرام',
+                tg_card_desc: 'برای هماهنگی سریع‌تر پروژه، ارسال نمونه یا استعلام هزینه، مستقیم در تلگرام پیام دهید. معمولاً در کوتاه‌ترین زمان پاسخ می‌دهم.',
+                tg_card_btn: 'شروع چت در تلگرام',
+                copied: 'کپی شد!'
+            },
+            en: {
+                brand_name: 'Parsa Habibi',
+                nav_home: 'Home',
+                nav_work: 'Portfolio',
+                nav_exp: 'Benefits',
+                nav_faq: 'FAQ',
+                nav_contact: 'Contact',
+                header_cta: 'Start Project',
+                hero_badge: 'Available for New Projects',
+                hero_title: 'Mohammad Parsa Habibi',
+                hero_subtitle: 'Video editor focused on accurate color & lighting, visual rhythm, and clean typography. My goal is simple, reliable, and effective editing that communicates your brand clearly.',
+                hero_btn_work: 'View Portfolio',
+                hero_btn_contact: 'Contact & Order',
+                sw_ae: 'After Effects',
+                sw_pr: 'Premiere Pro',
+                sw_dr: 'DaVinci Resolve',
+                sw_ps: 'Photoshop',
+                work_title: 'Selected Portfolio',
+                placeholder_916: 'Video Placeholder (9:16)',
+                p1_title: 'Bahar Beauty Therapy Clinic',
+                p1_tag: 'After Effects',
+                p1_desc: 'Edited fully in After Effects with a focus on attractive color and lighting, shot on camera to reflect the clinic’s clean aesthetic.',
+                p2_badge: '+10M Views',
+                p2_title: 'Alef Pet Shop',
+                p2_tag: 'Premiere + AI',
+                p2_desc: 'Edited in Premiere Pro with custom AI-generated visuals and unique typography. Video color and subtitles adapt to each speaking character.',
+                p3_title: 'Dr. Alireza Amani (Orthopedics)',
+                p3_tag: 'Premiere / After Effects',
+                p3_desc: 'Clean, accessible editing focused on high volume and client acquisition, tailored for an older audience.',
+                p4_title: 'Mijan Store',
+                p4_tag: 'Premiere',
+                p4_desc: 'Women’s bags, shoes, and apparel store; color and lighting are tuned to match the mood and identity of each post.',
+                p5_title: 'Two Wedding Venues',
+                p5_tag: 'Premiere / After Effects',
+                p5_desc: 'Minimal subtitles, sharp visuals, and neat pacing that let the beauty of each event stand out.',
+                p6_title: 'Home Appliances Store',
+                p6_tag: 'Premiere',
+                p6_desc: 'Simple subtitles, vibrant color grading, and crisp basic editing that achieved strong views in a short time.',
+                cg_title: 'Color Grading Sample',
+                cg_subtitle: 'Loops continuously; click any style to see the color change instantly.',
+                look_0: '1. Client Approved',
+                look_1: '2. Warm Cinematic',
+                look_2: '3. Cool Modern',
+                look_3: '4. High Contrast',
+                exp_title: 'Why Work With Me',
+                exp_subtitle: 'Why brands and pages rely on me for consistent, clean video editing',
+                exp1_title: 'Instagram & Reels',
+                exp1_desc: 'Ongoing work with diverse pages focused on audience retention and reliable delivery.',
+                exp2_title: 'Color Grading & Lighting',
+                exp2_desc: 'Tailoring color, contrast, and visual tone to each brand’s identity.',
+                exp2_note: 'DaVinci Resolve · Color Grading',
+                exp3_title: 'Premiere & After Effects',
+                exp3_desc: 'From clean cuts to motion graphics, custom typography, and AI visual integration.',
+                exp3_note: 'Motion Graphics, Typography & AI Visuals',
+                faq_title: 'Quick FAQ',
+                q1_title: 'Which software do you work with?',
+                q1_desc: 'My main tools are Adobe Premiere Pro and After Effects, along with DaVinci Resolve for color grading and Photoshop for preparing assets.',
+                q2_title: 'Do you offer monthly packages?',
+                q2_desc: 'Yes, monthly packages (10 or 15 videos) are more cost-effective and ensure consistent posting.',
+                q3_title: 'How are raw files and final videos transferred?',
+                q3_desc: 'Currently files are exchanged via Telegram. Direct video uploading on the website is planned for the future.',
+                q4_title: 'What is the turnaround time per video?',
+                q4_desc: 'Turnaround depends on the video complexity and current workload, averaging 2 to 3 days per video to ensure reliable delivery (it may be faster). Rush orders carry an additional fee.',
+                q5_title: 'How do revisions work?',
+                q5_desc: 'Projects typically include 2 to 3 revisions. Minor tweaks are free even if they exceed that count, while major or heavy revisions incur an extra charge.',
+                q6_title: 'How are pricing and payments handled?',
+                q6_desc: 'When working through our admins, there is a deposit at the start of the month and full settlement at the end. For direct collaborations, payment terms are agreed upon in the contract.',
+                q7_title: 'Do you handle scripting, ideation, or filming?',
+                q7_desc: 'Scripting and ideation are handled by our social media managers. However, I can take on video shooting on a limited basis depending on schedule and agreement.',
+                q8_title: 'Do you accept single-video projects?',
+                q8_desc: 'Yes, single videos are accepted, though the per-video rate is higher. Monthly packages of 10 or 15 videos offer much better value.',
+                q9_title: 'Do you deliver project files (Premiere/After Effects) or only final exports?',
+                q9_desc: 'By default, only final rendered exports are delivered. Open project files can be purchased separately for an additional fee.',
+                contact_title: 'Contact & Orders',
+                contact_subtitle: 'Reach out through any of the channels below to discuss your project.',
+                email_label: 'Email',
+                tg_label: 'Telegram',
+                ig_label: 'Instagram',
+                copy_btn: 'Copy',
+                tg_card_title: 'Quick Telegram Chat',
+                tg_card_desc: 'For faster project coordination, sharing references, or getting a quote, message me directly on Telegram. I usually reply promptly.',
+                tg_card_btn: 'Message on Telegram',
+                copied: 'Copied!'
+            }
+        };
+
+        const collaborationNiches = {
+            fa: ['کلینیک و پزشکی', 'فروشگاهی و پوشاک', 'پت‌شاپ', 'سالن عروسی', 'لوازم خانگی'],
+            en: ['Clinics & Medical', 'Retail & Fashion', 'Pet Shops', 'Wedding Venues', 'Home Appliances']
+        };
+        let activeNicheIndex = 0;
+
+        function renderNicheSlider() {
+            const container = document.getElementById('niche-slider');
+            if (!container) return;
+            const list = collaborationNiches[currentLang];
+            container.innerHTML = list.map((item, i) =>
+                `<span class="niche-slide ${i === activeNicheIndex ? 'active' : ''}">${item}</span>`
+            ).join('');
+        }
+
+        function stepNicheSlider() {
+            const list = collaborationNiches[currentLang];
+            activeNicheIndex = (activeNicheIndex + 1) % list.length;
+            const slides = document.querySelectorAll('#niche-slider .niche-slide');
+            slides.forEach((s, i) => s.classList.toggle('active', i === activeNicheIndex));
+        }
+
+        const carouselData = {
+            petshop: {
+                index: 0,
+                videos: ['videos/alef-petshop-1.mp4', 'videos/alef-petshop-2.mp4'],
+                fa: ['پت‌شاپ الف · ویدیوی ۱ از ۲', 'پت‌شاپ الف · ویدیوی ۲ از ۲'],
+                en: ['Alef Pet Shop · Video 1 of 2', 'Alef Pet Shop · Video 2 of 2']
+            },
+            amani: {
+                index: 0,
+                videos: ['videos/amani-1.mp4', 'videos/amani-2.mp4'],
+                fa: ['دکتر علیرضا امانی · ویدیوی ۱ از ۲', 'دکتر علیرضا امانی · ویدیوی ۲ از ۲'],
+                en: ['Dr. Alireza Amani · Video 1 of 2', 'Dr. Alireza Amani · Video 2 of 2']
+            },
+            wedding: {
+                index: 0,
+                videos: ['videos/wedding-1.mp4', 'videos/wedding-2.mp4'],
+                fa: ['سالن عروسی ۱ · ویدیوی ۱ از ۲', 'سالن عروسی ۲ · ویدیوی ۲ از ۲'],
+                en: ['Wedding Venue 1 · Video 1 of 2', 'Wedding Venue 2 · Video 2 of 2']
+            }
+        };
+
+        const weddingColorLooks = [
+            { filter: 'none', fa: 'تاییدشده کارفرما', en: 'Client Approved' },
+            { filter: 'sepia(0.08) saturate(1.08) contrast(1.02)', fa: 'گرم و سینمایی', en: 'Warm Cinematic' },
+            { filter: 'hue-rotate(8deg) saturate(1.04) brightness(1.01) contrast(1.03)', fa: 'سرد و مدرن', en: 'Cool Modern' },
+            { filter: 'contrast(1.1) saturate(1.06)', fa: 'کنتراست بالا', en: 'High Contrast' }
+        ];
+        let activeLookIndex = 0;
+
+        function renderCarousel(id) {
+            const data = carouselData[id];
+            const label = document.getElementById(`carousel-${id}-label`);
+            const dots = document.getElementById(`carousel-${id}-dots`);
+            const videoEl = document.getElementById(`carousel-${id}-video`);
+            if (label) label.textContent = data[currentLang][data.index];
+            if (videoEl && data.videos) {
+                const targetSrc = data.videos[data.index];
+                if (videoEl.getAttribute('src') !== targetSrc) {
+                    const wasMuted = videoEl.muted;
+                    videoEl.setAttribute('src', targetSrc);
+                    videoEl.load();
+                    videoEl.muted = wasMuted;
+                    videoEl.play().catch(() => {});
+                }
+            }
+            if (dots) {
+                dots.innerHTML = data[currentLang].map((_, i) =>
+                    `<span class="w-2 h-2 rounded-full transition ${i === data.index ? 'bg-sky-400 w-5' : 'bg-white/35'}"></span>`
+                ).join('');
+            }
+        }
+
+        function toggleMute(btn) {
+            const container = btn.closest('.relative');
+            if (!container) return;
+            const video = container.querySelector('video');
+            if (!video) return;
+
+            const willUnmute = video.muted;
+            // Mute all other videos when unmuting this one so audio doesn't overlap
+            if (willUnmute) {
+                document.querySelectorAll('video').forEach(v => {
+                    if (v !== video) {
+                        v.muted = true;
+                        const otherBtn = v.closest('.relative')?.querySelector('.mute-btn');
+                        if (otherBtn) {
+                            otherBtn.querySelector('.icon-muted')?.classList.remove('hidden');
+                            otherBtn.querySelector('.icon-unmuted')?.classList.add('hidden');
+                        }
+                    }
+                });
+            }
+
+            video.muted = !video.muted;
+            if (!video.muted) {
+                video.play().catch(() => {});
+            }
+            btn.querySelector('.icon-muted')?.classList.toggle('hidden', !video.muted);
+            btn.querySelector('.icon-unmuted')?.classList.toggle('hidden', video.muted);
+        }
+
+        function changeSlide(id, step) {
+            const data = carouselData[id];
+            const len = data[currentLang].length;
+            data.index = (data.index + step + len) % len;
+            renderCarousel(id);
+        }
+
+        function selectLook(index) {
+            activeLookIndex = index;
+            const preview = document.getElementById('look-preview');
+            const nameEl = document.getElementById('look-active-name');
+            const look = weddingColorLooks[index];
+            if (preview) preview.style.filter = look.filter;
+            if (nameEl) nameEl.textContent = look[currentLang];
+            document.querySelectorAll('.look-btn').forEach((btn, i) => {
+                btn.classList.toggle('active', i === index);
+            });
+        }
+
+        function toggleAccordion(btn) {
+            const item = btn.closest('.accordion-item');
+            if (item) item.classList.toggle('open');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            if (!toast) return;
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2200);
+        }
+
+        function copyText(text) {
+            const temp = document.createElement('textarea');
+            temp.value = text;
+            document.body.appendChild(temp);
+            temp.select();
+            try {
+                document.execCommand('copy');
+                showToast(translations[currentLang].copied + ' ' + text);
+            } catch (e) {
+                showToast(text);
+            }
+            document.body.removeChild(temp);
+        }
+
+        function updateNavPill(activeLink) {
+            const pill = document.getElementById('nav-pill');
+            const nav = document.getElementById('desktop-nav');
+            if (!pill || !nav || !activeLink) return;
+            const navRect = nav.getBoundingClientRect();
+            const linkRect = activeLink.getBoundingClientRect();
+            pill.style.width = `${linkRect.width}px`;
+            pill.style.left = `${linkRect.left - navRect.left}px`;
+        }
+
+        const tgDirectLink = document.getElementById('tg-direct-link');
+        if (tgDirectLink) {
+            const tgUsername = 'Parsahabibibozorg';
+            tgDirectLink.href = 'https://' + 't.me/' + tgUsername;
+        }
+
+        function applyLanguage(lang) {
+            currentLang = lang;
+            const html = document.documentElement;
+            html.lang = lang;
+            html.dir = lang === 'fa' ? 'rtl' : 'ltr';
+            document.body.classList.toggle('lang-en', lang === 'en');
+            document.getElementById('lang-toggle').textContent = lang === 'fa' ? 'EN' : 'FA';
+            document.title = lang === 'fa' ? 'محمد پارسا حبیبی | ادیتور ویدیو' : 'Mohammad Parsa Habibi | Video Editor';
+
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[lang][key]) el.textContent = translations[lang][key];
+            });
+
+            document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
+                const key = el.getAttribute('data-i18n-placeholder');
+                if (translations[lang][key]) el.placeholder = translations[lang][key];
+            });
+
+            renderCarousel('petshop');
+            renderCarousel('amani');
+            renderCarousel('wedding');
+            renderNicheSlider();
+            selectLook(activeLookIndex);
+
+            setTimeout(() => {
+                const firstLink = document.querySelector('#desktop-nav .nav-link');
+                if (firstLink) updateNavPill(firstLink);
+            }, 60);
+        }
+
+        document.getElementById('lang-toggle').addEventListener('click', () => {
+            applyLanguage(currentLang === 'fa' ? 'en' : 'fa');
+        });
+
+        document.getElementById('theme-toggle').addEventListener('click', () => {
+            const html = document.documentElement;
+            const isLight = html.classList.toggle('light');
+            html.classList.toggle('dark', !isLight);
+            document.getElementById('theme-icon-sun').classList.toggle('hidden', isLight);
+            document.getElementById('theme-icon-moon').classList.toggle('hidden', !isLight);
+        });
+
+        document.querySelectorAll('#desktop-nav .nav-link').forEach(link => {
+            link.addEventListener('mouseenter', () => updateNavPill(link));
+            link.addEventListener('click', () => updateNavPill(link));
+        });
+
+        function updateMobileActiveLink(targetId) {
+            const links = document.querySelectorAll('#mobile-nav .mobile-nav-link');
+            links.forEach(link => {
+                const isActive = link.getAttribute('href') === targetId;
+                link.classList.toggle('active', isActive);
+            });
+        }
+
+        document.querySelectorAll('#mobile-nav .mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => updateMobileActiveLink(link.getAttribute('href')));
+        });
+
+        const sections = document.querySelectorAll('main section[id]');
+        window.addEventListener('scroll', () => {
+            let currentId = '#hero';
+            const scrollPos = window.scrollY + 140;
+            sections.forEach(sec => {
+                if (sec.offsetTop <= scrollPos) {
+                    currentId = '#' + sec.id;
+                }
+            });
+            updateMobileActiveLink(currentId);
+            const activeDesktop = document.querySelector(`#desktop-nav .nav-link[href="${currentId}"]`);
+            if (activeDesktop) updateNavPill(activeDesktop);
+        }, { passive: true });
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                const targetId = this.getAttribute('href');
+                if (!targetId || targetId === '#') return;
+                const target = document.querySelector(targetId);
+                if (!target) return;
+                e.preventDefault();
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            });
+        });
+
+        window.addEventListener('resize', () => {
+            const firstLink = document.querySelector('#desktop-nav .nav-link');
+            if (firstLink) updateNavPill(firstLink);
+        });
+
+        window.addEventListener('load', () => {
+            renderCarousel('petshop');
+            renderCarousel('amani');
+            renderCarousel('wedding');
+            renderNicheSlider();
+            setInterval(stepNicheSlider, 2400);
+            selectLook(0);
+            const firstLink = document.querySelector('#desktop-nav .nav-link');
+            if (firstLink) updateNavPill(firstLink);
+            updateMobileActiveLink('#hero');
+
+            // Smooth blue glow following mouse pointer
+            const cursorGlow = document.getElementById('cursor-glow');
+            if (cursorGlow && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+                document.addEventListener('mousemove', (e) => {
+                    cursorGlow.style.opacity = '1';
+                    cursorGlow.style.transform = `translate3d(${e.clientX}px, ${e.clientY}px, 0) translate(-50%, -50%)`;
+                }, { passive: true });
+                document.addEventListener('mouseleave', () => {
+                    cursorGlow.style.opacity = '0';
+                });
+            }
+
+            // Hero staggered entrance on initial load / refresh
+            requestAnimationFrame(() => {
+                document.querySelectorAll('#hero .reveal-up').forEach((el) => {
+                    el.classList.add('is-visible');
+                });
+            });
+
+            // Scroll reveal (fade-up) for sections and cards
+            const scrollTargets = [
+                '#portfolio > div:first-child',
+                '#portfolio .grid > article',
+                '#portfolio > article',
+                '#experience > div:first-child',
+                '#experience .grid > article',
+                '#faq > h2',
+                '#faq .accordion-item',
+                '#contact > div'
+            ];
+
+            const observedElements = [];
+            scrollTargets.forEach((selector) => {
+                document.querySelectorAll(selector).forEach((el, idx) => {
+                    el.classList.add('reveal-up');
+                    if (idx % 3 === 1) el.classList.add('delay-100');
+                    if (idx % 3 === 2) el.classList.add('delay-200');
+                    observedElements.push(el);
+                });
+            });
+
+            if ('IntersectionObserver' in window) {
+                const observer = new IntersectionObserver((entries, obs) => {
+                    entries.forEach((entry) => {
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add('is-visible');
+                            obs.unobserve(entry.target);
+                        }
+                    });
+                }, {
+                    threshold: 0.12,
+                    rootMargin: '0px 0px -40px 0px'
+                });
+
+                observedElements.forEach((el) => observer.observe(el));
+            } else {
+                observedElements.forEach((el) => el.classList.add('is-visible'));
+            }
+        });
+    </script>
+</body>
+</html>
