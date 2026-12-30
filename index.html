@@ -830,7 +830,6 @@
                         <h3 class="text-xl font-bold" data-i18n="cg_title">نمونه اصلاح رنگ</h3>
                         <p class="text-sm text-[var(--text-muted)] mt-1" data-i18n="cg_subtitle">پخش به‌صورت لوپ؛ روی هر استایل بزنید تا همان لحظه تغییر رنگ را ببینید.</p>
                     </div>
-                    <span id="look-active-name" class="self-start sm:self-auto text-xs px-3 py-1 rounded-full bg-sky-500/15 text-sky-400 border border-sky-400/30">تاییدشده کارفرما</span>
                 </div>
 
                 <div class="video-preview-flat relative aspect-video w-full rounded-2xl overflow-hidden border border-white/10">
@@ -850,7 +849,7 @@
                 </div>
 
                 <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-                    <button type="button" onclick="selectLook(0)" class="look-btn active px-3 py-2.5 rounded-xl glass text-xs font-semibold transition" data-i18n="look_0">۱. تاییدشده کارفرما</button>
+                    <button type="button" onclick="selectLook(0)" class="look-btn active px-3 py-2.5 rounded-xl glass text-xs font-semibold transition" data-i18n="look_0">۱. نمونه فاینال</button>
                     <button type="button" onclick="selectLook(1)" class="look-btn px-3 py-2.5 rounded-xl glass text-xs font-semibold transition" data-i18n="look_1">۲. گرم و سینمایی</button>
                     <button type="button" onclick="selectLook(2)" class="look-btn px-3 py-2.5 rounded-xl glass text-xs font-semibold transition" data-i18n="look_2">۳. سرد و مدرن</button>
                     <button type="button" onclick="selectLook(3)" class="look-btn px-3 py-2.5 rounded-xl glass text-xs font-semibold transition" data-i18n="look_3">۴. کنتراست بالا</button>
@@ -1130,7 +1129,7 @@
                 p6_desc: 'ترکیب زیرنویس ساده، رنگ‌بندی چشمگیر و تدوین پایه که در مدت زمان کوتاه بازخورد و بازدید بسیار خوبی به همراه داشته است.',
                 cg_title: 'نمونه اصلاح رنگ',
                 cg_subtitle: 'پخش به‌صورت لوپ؛ روی هر استایل بزنید تا همان لحظه تغییر رنگ را ببینید.',
-                look_0: '۱. تاییدشده کارفرما',
+                look_0: '۱. نمونه فاینال',
                 look_1: '۲. گرم و سینمایی',
                 look_2: '۳. سرد و مدرن',
                 look_3: '۴. کنتراست بالا',
@@ -1214,7 +1213,7 @@
                 p6_desc: 'Simple subtitles, vibrant color grading, and crisp basic editing that achieved strong views in a short time.',
                 cg_title: 'Color Grading Sample',
                 cg_subtitle: 'Loops continuously; click any style to see the color change instantly.',
-                look_0: '1. Client Approved',
+                look_0: '1. Final Sample',
                 look_1: '2. Warm Cinematic',
                 look_2: '3. Cool Modern',
                 look_3: '4. High Contrast',
@@ -1304,7 +1303,7 @@
         };
 
         const weddingColorLooks = [
-            { filter: 'none', fa: 'تاییدشده کارفرما', en: 'Client Approved' },
+            { filter: 'none', fa: 'نمونه فاینال', en: 'Final Sample' },
             { filter: 'sepia(0.08) saturate(1.08) contrast(1.02)', fa: 'گرم و سینمایی', en: 'Warm Cinematic' },
             { filter: 'hue-rotate(8deg) saturate(1.04) brightness(1.01) contrast(1.03)', fa: 'سرد و مدرن', en: 'Cool Modern' },
             { filter: 'contrast(1.1) saturate(1.06)', fa: 'کنتراست بالا', en: 'High Contrast' }
@@ -1373,10 +1372,8 @@
         function selectLook(index) {
             activeLookIndex = index;
             const preview = document.getElementById('look-preview');
-            const nameEl = document.getElementById('look-active-name');
             const look = weddingColorLooks[index];
             if (preview) preview.style.filter = look.filter;
-            if (nameEl) nameEl.textContent = look[currentLang];
             document.querySelectorAll('.look-btn').forEach((btn, i) => {
                 btn.classList.toggle('active', i === index);
             });
